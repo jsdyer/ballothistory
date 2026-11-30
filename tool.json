@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "ballothistory",
+  "title": "Ballot History",
+  "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
+  "category": "explorers",
+  "icon": "landmark",
+  "tags": [
+    "Canada",
+    "elections",
+    "ridings",
+    "votes",
+    "turnout",
+    "British-Columbia"
+  ],
+  "url": "/ballothistory/",
+  "source": "https://github.com/jsdyer/ballothistory",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Official riding and candidate results from Elections Canada and Elections BC."
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Federal and BC district election results"
   }
 }

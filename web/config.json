@@ -1,0 +1,122 @@
+{
+  "id": "ballothistory",
+  "name": "Ballot History",
+  "searchTitle": "Canadian election results by riding and election year",
+  "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
+  "creator": "Elections Canada and Elections BC",
+  "sources": [
+    [
+      "Elections Canada official voting results",
+      "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e"
+    ],
+    [
+      "Elections BC provincial results and attribution",
+      "https://elections.bc.ca/resources/results/provincial-election-results/"
+    ]
+  ],
+  "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates.",
+  "columns": [
+    "Electoral district",
+    "Election",
+    "Province or territory",
+    "Elected candidate",
+    "Winner votes",
+    "Runner-up margin (votes)",
+    "Valid votes",
+    "Turnout (%)",
+    "District code",
+    "Detail identifier",
+    "Source URL"
+  ],
+  "groupLabel": "Elections",
+  "facetIndex": 2,
+  "show": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "defaultGroup": "Federal 2025",
+  "allowAll": true,
+  "pages": [
+    {
+      "slug": "halifax-federal-election-results",
+      "title": "Halifax federal election results",
+      "group": "",
+      "q": "Halifax",
+      "facet": ""
+    },
+    {
+      "slug": "langley-election-results",
+      "title": "Langley federal and provincial election results",
+      "group": "",
+      "q": "Langley",
+      "facet": ""
+    },
+    {
+      "slug": "victoria-election-results",
+      "title": "Victoria election results by district",
+      "group": "",
+      "q": "Victoria",
+      "facet": "British Columbia"
+    }
+  ],
+  "related": [
+    [
+      "Municipal Ballot",
+      "https://coolcode.ca/municipalballot/"
+    ],
+    [
+      "Civic Lookup",
+      "https://coolcode.ca/civiclookup/"
+    ],
+    [
+      "Toronto mayoral election field note",
+      "https://coolcode.ca/field-notes/toronto-mayoral-election-1972/"
+    ]
+  ],
+  "detailFile": 9,
+  "detailLabel": "Candidate votes and vote share",
+  "detailColumns": [
+    "Candidate and party",
+    "Valid votes",
+    "Share (%)"
+  ],
+  "links": [
+    [
+      10,
+      "Official election results"
+    ]
+  ],
+  "federal": {
+    "42": [
+      2015,
+      "ovr2015app/41"
+    ],
+    "43": [
+      2019,
+      "ovr2019app/51"
+    ],
+    "44": [
+      2021,
+      "ovr2021app/53"
+    ],
+    "45": [
+      2025,
+      "ovrGE45/62"
+    ]
+  },
+  "inputs": {
+    "federal": "https://www.elections.ca/res/rep/off/{edition}/data_donnees/table_tableau{table}.csv",
+    "bc": "https://catalogue.data.gov.bc.ca/dataset/44914a35-de9a-4830-ac48-870001ef8935/resource/fb40239e-b718-4a79-b18f-7a62139d9792/download/provincial_voting_results_by_va.csv",
+    "bc2024": "https://elections.bc.ca/docs/rpt/statement-of-votes-2024-provincial-election.pdf"
+  },
+  "sourceLine": "Official riding and candidate results from Elections Canada and Elections BC.",
+  "directoryTitle": "Federal and BC district election results",
+  "example": "Halifax",
+  "cron": "19 10 5 * *"
+}
