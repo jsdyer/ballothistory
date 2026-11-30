@@ -2,7 +2,6 @@
 from collections import defaultdict
 import csv
 import re
-import subprocess
 from store_data import histories,publish
 
 def reader(path):
@@ -15,27 +14,45 @@ def reader(path):
     return csv.reader(lines())
 
 def provincial_2024(path):
-    pages=subprocess.check_output(['pdftotext','-layout',str(path),'-']).decode().split('\f')
-    result=defaultdict(list); turnout={}; district_totals={}
-    for page in pages:
-        if 'Summary of results by candidate' in page[:180]:
-            for line in page.splitlines():
-                if not re.search(r'[\d.,]+%\s*$',line): continue
-                fields=re.split(r'\s{2,}',line.strip())
-                if len(fields)==5: district=fields.pop(0)
-                if len(fields)!=4: raise ValueError('Unparsed BC candidate: '+line)
-                name,party,votes,share=fields
-                result[district].append([name.rstrip('*')+' · '+party,int(votes.replace(',','')),float(share.rstrip('%'))])
-        elif 'Total registered' in page[:1200] and 'rejected' in page[:1200]:
-            for line in page.splitlines():
-                fields=re.split(r'\s{2,}',line.strip())
-                if len(fields)>5 and fields[0] in result and fields[-1].endswith('%'):
-                    turnout[fields[0]]=float(fields[-1].rstrip('%'))
-                    district_totals[fields[0]]=int(fields[-5].replace(',',''))
-    if len(result)!=93 or result.keys()!=district_totals.keys():raise ValueError('Incomplete BC district coverage')
-    for district,votes in result.items():
-        if sum(v[1] for v in votes)!=district_totals[district]:raise ValueError('BC candidate votes disagree with district '+district)
-    return result,turnout
+    from pypdf import PdfReader
+
+    candidates = defaultdict(list)
+    district_totals = {}
+    turnout = {}
+    district = None
+    for page in PdfReader(path).pages:
+        plain = page.extract_text()
+        heading = plain[:600]
+        if 'Summary of results by candidate' in heading and 'Candidate ballot name' in heading:
+            layout = page.extract_text(extraction_mode='layout', layout_mode_space_vertically=False)
+            for line in layout.splitlines():
+                if not re.search(r'\d+\.\d+%\s*$', line):
+                    continue
+                fields = re.split(r'\s{2,}', line.strip())
+                if len(fields) == 5:
+                    district = fields.pop(0)
+                if len(fields) != 4 or not district:
+                    raise ValueError('Unparsed Elections BC candidate row: ' + line)
+                name, party, votes, share = fields
+                candidates[district].append([name.rstrip('*') + ' · ' + party,
+                                             int(votes.replace(',', '')), float(share.rstrip('%'))])
+        elif 'Summary of results by electoral district' in heading and 'Total registered' in heading:
+            # These table cells are rotated in the PDF. Their reading order is
+            # district name plus nine numeric columns, ending in voter turnout.
+            for line in plain.splitlines():
+                fields = line.rsplit(maxsplit=9)
+                if len(fields) == 10 and fields[0] in candidates and fields[-1].endswith('%'):
+                    district_totals[fields[0]] = int(fields[-5].replace(',', ''))
+                    turnout[fields[0]] = float(fields[-1].rstrip('%'))
+        elif district_totals:
+            break
+    if len(candidates) != 93 or candidates.keys() != district_totals.keys():
+        raise ValueError(f'Elections BC reported {len(candidates)} candidate districts '
+                         f'and {len(district_totals)} matched district totals; expected 93 of each')
+    for district, votes in candidates.items():
+        if sum(candidate[1] for candidate in votes) != district_totals[district]:
+            raise ValueError('Candidate votes disagree with Elections BC district total for ' + district)
+    return candidates, turnout
 
 def collect(source,c,stage):
     rows=[]; details={}

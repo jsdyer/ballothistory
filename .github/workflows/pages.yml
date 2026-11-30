@@ -32,9 +32,7 @@ jobs:
           node-version: '24'
       - name: Install the PDF text reader for Elections BC results
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends poppler-utils
+        run: python3 -m pip install --require-hashes -r scripts/refresh-requirements.txt
       - name: Refresh official source records
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/refresh.py

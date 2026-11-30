@@ -19,9 +19,10 @@ Edit `web/config.json` to set the default group, add a saved search to `pages`, 
 
 ## Refresh and publish
 
-Use Python 3.12 and Node 22 or later. Install Poppler for the `pdftotext` command used on Elections BC’s 2024 Statement of Votes. Run from the repository root.
+Use Python 3.12 and Node 22 or later. The refresh uses a pinned PDF reader for Elections BC’s 2024 Statement of Votes. Run from the repository root.
 
 ```sh
+python3 -m pip install --require-hashes -r scripts/refresh-requirements.txt
 python3 scripts/refresh.py
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v

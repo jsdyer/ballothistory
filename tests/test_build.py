@@ -30,3 +30,13 @@ class PublicationTests(unittest.TestCase):
             rows=json.loads((data/group['file']).read_text())
             self.assertTrue(rows)
             self.assertTrue(all(row[1]==group['label'] for row in rows))
+
+
+    def test_2024_bc_summary_reconciles_with_published_district_results(self):
+        data = ROOT / 'web/data'
+        index = json.loads((data / 'index.json').read_text())
+        group = next(group for group in index['groups'] if group['label'] == 'BC 2024')
+        rows = json.loads((data / group['file']).read_text())
+        self.assertEqual(len({row[0] for row in rows}), 93)
+        close_race = next(row for row in rows if row[0] == 'Surrey-Guildford')
+        self.assertEqual(close_race[3:8], ['Garry Begg · BC NDP', 8947, 22, 19066, 50.76])
