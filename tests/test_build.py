@@ -40,3 +40,18 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len({row[0] for row in rows}), 93)
         close_race = next(row for row in rows if row[0] == 'Surrey-Guildford')
         self.assertEqual(close_race[3:8], ['Garry Begg · BC NDP', 8947, 22, 19066, 50.76])
+
+    def test_ontario_2025_candidate_and_district_totals(self):
+        data = ROOT / 'web/data'
+        group = next(g for g in json.loads((data/'index.json').read_text())['groups']
+                     if g['label'] == 'Ontario 2025')
+        rows = json.loads((data/group['file']).read_text())
+        self.assertEqual(len({row[8] for row in rows}), 124)
+        self.assertEqual(sum(row[6] for row in rows), 5022142)
+        ajax = next(row for row in rows if row[0] == 'Ajax')
+        self.assertEqual(ajax[3:8], ['ROBERT CERJANEC · Ontario Liberal Party', 18499, 331, 41142, 41.56])
+        for row in rows:
+            key = row[9]
+            bucket = sum(map(ord, key)) % 257
+            candidates = json.loads((data/'details'/f'{bucket}.json').read_text())[key]
+            self.assertEqual(sum(candidate[1] for candidate in candidates), row[6])

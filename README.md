@@ -1,17 +1,21 @@
 # Ballot History
 
-Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported. [Open Ballot History](https://coolcode.ca/ballothistory/) · [Saved results](https://coolcode.ca/ballothistory/results/)
+Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported. [Open Ballot History](https://coolcode.ca/ballothistory/) · [Saved results](https://coolcode.ca/ballothistory/results/)
 
 <!-- coolcode:guide -->
-Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates.
+Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
 
-Official riding and candidate results from Elections Canada and Elections BC. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
+Official riding and candidate results from Elections Canada, Elections BC and Elections Ontario. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
 
 - [Elections Canada official voting results](https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e)
 - [Elections BC provincial results and attribution](https://elections.bc.ca/resources/results/provincial-election-results/)
+
+- [Elections Ontario official election returns](https://www.elections.on.ca/en/resource-centre/elections-results.html)
+
+The 2025 Ontario return separates the general election from earlier by-elections. The import checks the candidate count and valid ballots against the district summary for all 124 ridings. The turnout denominator is the revised voters list.
 
 ## Expand or customize
 
@@ -19,7 +23,7 @@ Edit `web/config.json` to set the default group, add a saved search to `pages`, 
 
 ## Refresh and publish
 
-Use Python 3.12 and Node 22 or later. The refresh uses a pinned PDF reader for Elections BC’s 2024 Statement of Votes. Run from the repository root.
+Use Python 3.12 and Node 22 or later. The refresh uses a pinned PDF reader for the BC and Ontario election returns. Run from the repository root.
 
 ```sh
 python3 -m pip install --require-hashes -r scripts/refresh-requirements.txt

@@ -2,8 +2,8 @@
   "id": "ballothistory",
   "name": "Ballot History",
   "searchTitle": "Canadian election results by riding and election year",
-  "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
-  "creator": "Elections Canada and Elections BC",
+  "description": "Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported.",
+  "creator": "Elections Canada, Elections BC and Elections Ontario",
   "sources": [
     [
       "Elections Canada official voting results",
@@ -12,9 +12,13 @@
     [
       "Elections BC provincial results and attribution",
       "https://elections.bc.ca/resources/results/provincial-election-results/"
+    ],
+    [
+      "Elections Ontario official election returns",
+      "https://www.elections.on.ca/en/resource-centre/elections-results.html"
     ]
   ],
-  "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates.",
+  "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers the February 27, 2025 general election. Turnout includes all ballots cast. Candidate shares use valid votes.",
   "columns": [
     "Electoral district",
     "Election",
@@ -63,6 +67,13 @@
       "group": "",
       "q": "Victoria",
       "facet": "British Columbia"
+    },
+    {
+      "slug": "ottawa-ontario-election-results-2025",
+      "title": "Ottawa riding results in the 2025 Ontario election",
+      "group": "Ontario 2025",
+      "q": "Ottawa",
+      "facet": "Ontario"
     }
   ],
   "related": [
@@ -113,10 +124,11 @@
   "inputs": {
     "federal": "https://www.elections.ca/res/rep/off/{edition}/data_donnees/table_tableau{table}.csv",
     "bc": "https://catalogue.data.gov.bc.ca/dataset/44914a35-de9a-4830-ac48-870001ef8935/resource/fb40239e-b718-4a79-b18f-7a62139d9792/download/provincial_voting_results_by_va.csv",
-    "bc2024": "https://elections.bc.ca/docs/rpt/statement-of-votes-2024-provincial-election.pdf"
+    "bc2024": "https://elections.bc.ca/docs/rpt/statement-of-votes-2024-provincial-election.pdf",
+    "on2025": "https://www.elections.on.ca/content/dam/NGW/sitecontent/2025/results/Election%20Returns%20with%20Statistics%20from%20the%20Records%20-%202023%20and%202024%20By-elections%20and%202025%20General%20Election.pdf"
   },
-  "sourceLine": "Official riding and candidate results from Elections Canada and Elections BC.",
-  "directoryTitle": "Federal and BC district election results",
+  "sourceLine": "Official riding and candidate results from Elections Canada, Elections BC and Elections Ontario.",
+  "directoryTitle": "Federal, British Columbia and Ontario riding election results",
   "example": "Halifax",
   "cron": "19 10 5 * *"
 }

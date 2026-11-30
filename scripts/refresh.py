@@ -90,7 +90,14 @@ def collect(source,c,stage):
         add_bc(year,name,code,[[name,v,round(100*v/total,2)] for name,v in votes.items()])
     candidates,turnouts=provincial_2024(source.get('bc2024.pdf',c['inputs']['bc2024']))
     for district,votes in candidates.items():add_bc('2024',district,'',votes,turnouts.get(district,''))
+    from ontario import ontario_2025
+    for code, name, votes, turnout in ontario_2025(source.get('on2025.pdf', c['inputs']['on2025'])):
+        key = 'on-2025-' + code
+        details[key] = votes
+        rows.append([name, 'Ontario 2025', 'Ontario', votes[0][0], votes[0][1],
+                     votes[0][1] - votes[1][1], sum(row[1] for row in votes),
+                     turnout, code, key, c['inputs']['on2025']])
     histories(stage,details)
-    return sorted(rows,key=lambda r:(r[0],r[1])), 'Federal general elections 2015–2025 and British Columbia general elections 2005–2024'
+    return sorted(rows,key=lambda r:(r[0],r[1])), 'Federal general elections 2015–2025; British Columbia 2005–2024; Ontario 2025'
 
 if __name__=='__main__':publish(collect)

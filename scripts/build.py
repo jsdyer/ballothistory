@@ -41,6 +41,10 @@ def highlights(rows,c):
         return f'{len(rows):,} register entries match. Departments marked {sum(r[6]=="Recorded as published" for r in rows):,} of these as having a published report.'
     if slug=='terminalpulse':
         return ' '.join(f'{r[1]} in {r[3]}: {fmt(r[4])}. Change from the comparable 2019 period: {r[6] or "unavailable"}.' for r in rows[:2])
+    if len({r[1] for r in rows}) == 1 and all(isinstance(r[5], int) for r in rows):
+        closest = min(rows, key=lambda r: r[5])
+        return (f'{len(rows)} district results from {rows[0][1]} contain {sum(r[6] for r in rows):,} valid votes. '
+                f'The closest margin in this selection was {closest[5]:,} votes in {closest[0]}, won by {closest[3]}.')
     return f'{len(rows):,} district results match across {len({r[1] for r in rows})} election editions. Candidate totals and the winning margin refer to each edition’s boundaries.'
 
 def build(root=ROOT):

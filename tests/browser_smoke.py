@@ -24,6 +24,13 @@ try:
         if page.locator('#rows details').count():
             page.locator('#rows summary').first.click()
             expect(page.locator('#rows details table tbody tr').first).to_be_visible()
+        page.locator('#group').select_option('Ontario 2025')
+        page.locator('#query').fill('Ajax')
+        page.get_by_role('button', name='Search', exact=True).click()
+        expect(page.locator('#rows li')).to_have_count(1)
+        expect(page.locator('#rows li')).to_contain_text('ROBERT CERJANEC')
+        page.locator('#rows summary').click()
+        expect(page.locator('#rows details table tbody tr')).to_have_count(6)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         (ROOT/'browser-checks').mkdir(exist_ok=True)
         page.screenshot(path=str(ROOT/'browser-checks/mobile.png'))

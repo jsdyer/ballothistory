@@ -1,7 +1,7 @@
 {
   "id": "ballothistory",
   "title": "Ballot History",
-  "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
+  "description": "Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported.",
   "category": "explorers",
   "icon": "landmark",
   "tags": [
@@ -10,7 +10,8 @@
     "ridings",
     "votes",
     "turnout",
-    "British-Columbia"
+    "British-Columbia",
+    "Ontario"
   ],
   "url": "/ballothistory/",
   "source": "https://github.com/jsdyer/ballothistory",
@@ -18,10 +19,10 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Official riding and candidate results from Elections Canada and Elections BC."
+    "detail": "Official riding and candidate results from Elections Canada, Elections BC and Elections Ontario."
   },
   "result_directory": {
     "path": "results/",
-    "title": "Federal and BC district election results"
+    "title": "Federal, British Columbia and Ontario riding election results"
   }
 }
