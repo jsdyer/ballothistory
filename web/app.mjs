@@ -118,5 +118,10 @@ async function main() {
   $('clear').addEventListener('click',()=>{query.value='';facet.value='';if($('extra'))$('extra').value='';if($('radius'))$('radius').value='';filter(true);query.focus();});
   for(const [id,step] of [['prev',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=step;draw(cfg);status.focus();});
   await load(params.get('facet')||'',false,params.get('extra')||'');
+  if(location.hash==='#rows' && found.length===1 && found[0][cfg.detailFile]===query.value) {
+    const details=output.querySelector('details');
+    if(details) details.open=true;
+    output.scrollIntoView();
+  }
 }
 main().catch(()=>{status.textContent='The search index could not be loaded. The saved results below are available.';});

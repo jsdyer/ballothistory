@@ -47,6 +47,24 @@ def highlights(rows,c):
                 f'The closest margin in this selection was {closest[5]:,} votes in {closest[0]}, won by {closest[3]}.')
     return f'{len(rows):,} district results match across {len({r[1] for r in rows})} election editions. Candidate totals and the winning margin refer to each edition’s boundaries.'
 
+def close_races(rows):
+    by_id = {r[9]: r for r in rows}
+    cards = []
+    for key, label in [('fed-2025-35118', 'Windsor–Tecumseh–Lakeshore'),
+                       ('on-2025-124', 'Mushkegowuk–James Bay'),
+                       ('bc-2009-DLS', 'Delta South')]:
+        row = by_id.get(key)
+        if not row:
+            continue
+        lead, margin = row[4:6]
+        target = '?' + urlencode(dict(group=row[1], q=key)) + '#rows'
+        cards.append(f'<a href="{esc(target)}"><strong>{label}</strong>'
+                     f'{lead:,} to {lead-margin:,}. Just {margin:,} votes separated the top two.'
+                     f'<small>{esc(row[1])} · {row[6]:,} valid votes · See every candidate</small></a>')
+    return ('<section class="finds"><h2>Close elections</h2><div>' + ''.join(cards) +
+            '</div></section>') if cards else ''
+
+
 def build(root=ROOT):
     web=root/'web'; c=read(web/'config.json');tool=read(root/'tool.json'); snap=read(web/'data/index.json')
     dist=root/'dist'
@@ -92,7 +110,7 @@ def build(root=ROOT):
         listings.append((p,intro))
     directory='<h1>'+esc(c['directoryTitle'])+'</h1>'+''.join('<section><h2>'+link(base+'results/'+p['slug']+'/',p['title'])+'</h2><p>'+esc(intro)+'</p></section>' for p,intro in listings)
     render('results/',c['directoryTitle'],c['description'],directory)
-    body=(web/'search.html').read_text()
+    body=(web/'search.html').read_text().replace('{{FINDS}}',close_races(allrows))
     for token,value in {'HEADING':esc(c['name']),'DESCRIPTION':esc(c['description']),'GROUP':esc(c['columns'][1]),'FACET':esc(c['columns'][c['facetIndex']]),'EXAMPLE':esc(c['example']),'RESULTS':links(),'TOTAL':fmt(snap['count']),'SNAP':esc(snap['period'])}.items():body=body.replace('{{'+token+'}}',value)
     body=body.replace('<!-- extra-control -->', '<label>'+esc(c['columns'][c['extraFacet']])+'<select id="extra"></select></label>' if 'extraFacet' in c else '')
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
