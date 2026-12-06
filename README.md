@@ -25,7 +25,7 @@ Edit `web/config.json` to set the default group, add a saved search to `pages`, 
 
 The collector requests PDF or CSV explicitly. After an HTTP 406 it retries the same official URL once accepting any media type. The same parser and district checks still apply. Persistent failures leave the previous publication intact. To recover a blocked runner, run the complete refresh and checks below on a connection that can reach all publishers, then commit the verified capture.
 
-Use Python 3.12 and Node 22 or later. The refresh uses a pinned PDF reader for the BC and Ontario election returns. Run from the repository root.
+Use Python 3.12 and Node 22 or later. The refresh uses a pinned PDF reader and its AES provider. The public Ontario return opens without a password but uses encrypted PDF objects, so the reader needs both packages. Run from the repository root.
 
 ```sh
 python3 -m pip install --require-hashes -r scripts/refresh-requirements.txt

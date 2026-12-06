@@ -1,3 +1,4 @@
+import importlib.util
 import io
 import json
 from urllib.error import HTTPError
@@ -12,6 +13,18 @@ import store_data
 
 
 class RefreshTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('pypdf'), 'Install the refresh requirements to test PDF support')
+    def test_reader_handles_public_ontario_pdf_encryption(self):
+        from pypdf import PdfReader, PdfWriter
+        fixture = io.BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(72, 72)
+        writer.add_metadata({'/Title': 'Public return'})
+        writer.encrypt('', algorithm='AES-128')
+        writer.write(fixture)
+        self.assertEqual(PdfReader(fixture).metadata.title, 'Public return')
+
+
     def test_pdf_negotiation_retries_once_and_keeps_source_url(self):
         url = 'https://example.org/report.pdf'
         denied = HTTPError(url, 406, 'Not Acceptable', {}, None)
