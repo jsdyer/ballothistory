@@ -1,4 +1,6 @@
+import io
 import json
+from urllib.error import HTTPError
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -10,6 +12,26 @@ import store_data
 
 
 class RefreshTests(unittest.TestCase):
+    def test_pdf_negotiation_retries_once_and_keeps_source_url(self):
+        url = 'https://example.org/report.pdf'
+        denied = HTTPError(url, 406, 'Not Acceptable', {}, None)
+        with TemporaryDirectory() as folder, patch.object(store_data.time, 'sleep'), \
+                patch.object(store_data, 'urlopen', side_effect=[denied, io.BytesIO(b'%PDF')]) as fetch:
+            path = store_data.Sources(folder).get('report.pdf', url)
+            self.assertEqual(path.read_bytes(), b'%PDF')
+            requests = [call.args[0] for call in fetch.call_args_list]
+            self.assertEqual([r.full_url for r in requests], [url, url])
+            self.assertIn('application/pdf', requests[0].get_header('Accept'))
+            self.assertEqual(requests[1].get_header('Accept'), '*/*')
+
+    def test_persistent_rejection_still_fails_collection(self):
+        denied = HTTPError('https://example.org', 406, 'Not Acceptable', {}, None)
+        with TemporaryDirectory() as folder, patch.object(store_data.time, 'sleep'), \
+                patch.object(store_data, 'urlopen', side_effect=denied) as fetch:
+            with self.assertRaises(HTTPError):
+                store_data.Sources(folder).get('report.pdf', 'https://example.org')
+            self.assertEqual(fetch.call_count, 2)
+
     def test_same_day_identical_capture_is_stable_and_changed_detail_is_published(self):
         with TemporaryDirectory() as folder, patch.object(store_data, 'ROOT', Path(folder)):
             web = Path(folder) / 'web'

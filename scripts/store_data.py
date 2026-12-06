@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import shutil
 import tempfile
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import zipfile
 
@@ -29,9 +31,22 @@ class Sources:
         if os.environ.get('COOLCODE_SOURCE_CACHE'):
             return (Path(os.environ['COOLCODE_SOURCE_CACHE']) / name).resolve(strict=True)
         dest = self.folder / name
-        with urlopen(Request(url, headers={'User-Agent': 'CoolCode public-data tools (+https://coolcode.ca/)'}), timeout=240) as response, dest.open('wb') as output:
-            shutil.copyfileobj(response, output)
-        return dest
+        accept = 'application/pdf' if dest.suffix == '.pdf' else 'text/csv'
+        headers = {'User-Agent': 'CoolCode public-data tools (+https://coolcode.ca/)',
+                   'Accept': accept + ', application/octet-stream;q=0.9, */*;q=0.5'}
+        for attempt in range(2):
+            try:
+                with urlopen(Request(url, headers=headers), timeout=240) as response, dest.open('wb') as output:
+                    shutil.copyfileobj(response, output)
+                return dest
+            except (URLError, TimeoutError) as exc:
+                if attempt or (isinstance(exc, HTTPError) and exc.code not in (406, 500, 502, 503, 504)):
+                    raise
+                if isinstance(exc, HTTPError) and exc.code == 406:
+                    headers['Accept'] = '*/*'
+                print(f'Retrying {url} after {exc}', flush=True)
+                time.sleep(5)
+
 
 
 @contextmanager
