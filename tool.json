@@ -1,7 +1,7 @@
 {
   "id": "ballothistory",
   "title": "Ballot History",
-  "description": "Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported.",
+  "description": "Search Canadian election results and compare estimated 2021 party votes with 2025 counts on the same 343 federal riding boundaries.",
   "category": "explorers",
   "icon": "landmark",
   "tags": [
@@ -11,7 +11,9 @@
     "votes",
     "turnout",
     "British-Columbia",
-    "Ontario"
+    "Ontario",
+    "redistribution",
+    "transposition"
   ],
   "url": "/ballothistory/",
   "source": "https://github.com/jsdyer/ballothistory",

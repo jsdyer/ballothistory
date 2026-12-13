@@ -97,6 +97,10 @@ def collect(source,c,stage):
         rows.append([name, 'Ontario 2025', 'Ontario', votes[0][0], votes[0][1],
                      votes[0][1] - votes[1][1], sum(row[1] for row in votes),
                      turnout, code, key, c['inputs']['on2025']])
+    # The historic transposition is fixed. Validate the current election
+    # edition against it before replacing the complete data directory.
+    from boundaries import copy_checked
+    copy_checked(stage, details, rows)
     histories(stage,details)
     return sorted(rows,key=lambda r:(r[0],r[1])), 'Federal general elections 2015–2025; British Columbia 2005–2024; Ontario 2025'
 

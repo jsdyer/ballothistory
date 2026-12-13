@@ -116,6 +116,8 @@ def build(root=ROOT):
     body=body.replace('<!-- distance-control -->', (web/'distance.html').read_text() if (web/'distance.html').is_file() else '')
     render('',c['searchTitle'],c['description'],body)
     for name in ['page.html','search.html']:(dist/name).unlink()
+    render('boundaries/', 'Canadian riding results on the same boundaries', 'Compare estimated 2021 and actual 2025 party votes in the same 343 Canadian ridings.', (web/'boundaries.html').read_text())
+    (dist/'boundaries.html').unlink()
     xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(paths):ET.SubElement(ET.SubElement(xml,'url'),'loc').text=base+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)

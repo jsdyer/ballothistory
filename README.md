@@ -4,6 +4,7 @@ Find federal, British Columbia and Ontario election results by riding, including
 
 <!-- coolcode:guide -->
 Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election.
+Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -37,3 +38,9 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Install `tests/browser-requirements.txt` and Playwright Chromium to run `python3 tests/browser_smoke.py`. Set `CHROMIUM_PATH` to use an installed Chromium. Enable GitHub Pages with **GitHub Actions** as the publishing source. The Pages workflow builds the checked-in capture on pushes to main. Scheduled and manual runs fetch the sources, validate the records, test the site, save the good capture and publish it. The refresh schedule is `19 10 5 * *` UTC. A failed fetch or validation stops publication. No API key is required.
+
+## Compare elections on the same boundaries
+
+[Try Cloverdale–Langley City](https://coolcode.ca/ballothistory/boundaries/?id=59006). Elections Canada’s [2023 Order transposition](https://www.elections.ca/content.aspx?dir=rep/tra/2023rep&document=p5&lang=e&section=res) supplies estimates for all 343 districts. We check the long-format party counts against the summary, subtract rejected ballots from total ballots by using only valid votes, then join to [official 2025 results](https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e) by federal district number. Others pools parties outside the six named groups, unaffiliated candidates and independents. The regional summary also counts first-place parties for the original 338 districts, the 343 redistributed estimates and the 343 election results. The original 2021 riding details remain in the separate election results view. This comparison cannot reconstruct individual choices.
+
+The two completed elections form a fixed edition. Run `python3 scripts/boundaries.py` to regenerate from the published tables and the stored 2025 returns. Local copies are accepted with `--votes FILE --summary FILE`. Hashes and the date of retrieval accompany the output. Main capture refreshes check the party totals and preserve the edition. No accounts or keys are needed. The riding number is shareable in the URL and filters run locally.

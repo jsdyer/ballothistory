@@ -1,0 +1,34 @@
+<h1>Same boundaries, two elections</h1>
+<p class="intro">Compare Elections Canada’s 2021 estimates on the new map with votes counted in 2025.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<nav class="views" aria-label="Election explorer"><a href="../">Election results</a><a href="./" aria-current="page">Same boundaries</a></nav>
+<form id="compare">
+<label>Name or number<input type="search" id="q" placeholder="Try Langley or Halifax"></label>
+<label>Region<select id="province"><option value="">All of Canada</option></select></label>
+<label>Leader<select id="lead"><option value="">All ridings</option><option value="different">Different parties</option><option value="same">Same party</option></select></label>
+<button type="reset" class="secondary">Clear filters</button>
+</form>
+<p id="count" role="status">Loading 343 ridings…</p>
+<div id="display" hidden>
+<label>Choose a federal riding<select id="riding"></select></label>
+<section class="card election">
+<h2 id="place"></h2>
+<p id="story" aria-live="polite"></p>
+<p class="key"><span>2021 estimate</span> <span>2025 result</span> · Share of valid votes</p>
+<div id="bars"></div>
+<p class="edition" id="total"></p>
+<p><a id="candidates">Check the 2025 candidates</a> · <a id="share">Link to this riding</a></p>
+</section>
+</div>
+<section>
+<h2>How many ridings did each party lead?</h2>
+<p>See the original 2021 result, the same ballots redistributed to the new map and the 2025 result. Choose a province or territory above to narrow the table. Riding and leader filters only affect the chart above.</p>
+<div class="scroll"><table id="seats"><caption></caption><thead><tr><th>Party</th><th>2021<br>Original</th><th>2021<br>Estimate</th><th>2025<br>Actual</th></tr></thead><tbody></tbody></table></div>
+<p><a href="../?group=Federal+2021#rows">Explore the original 2021 results</a> · <a href="https://www.elections.ca/content.aspx?section=res&amp;dir=rep/off/44gedata&amp;document=summary&amp;lang=e">Elections Canada 2021 returns</a></p>
+</section>
+<details><summary>Why use the same boundaries?</summary>
+<p>Canada went from 338 to 343 federal districts. Elections Canada estimated how votes cast in 2021 would fall inside the new districts. People, candidates and turnout changed too. The comparison cannot tell us how individuals voted or what would have happened under other campaign conditions.</p>
+<p>Both bars divide party votes by all valid votes in that district and year. We exclude rejected ballots, so the percentages can differ from the original transposition tables. Others combines smaller parties, independent candidates and people without a listed affiliation. A dash means no separate total. Changes use unrounded shares and appear in percentage points.</p>
+<p><a href="https://www.elections.ca/content.aspx?dir=rep/tra/2023rep&amp;document=p5&amp;lang=e&amp;section=res">Elections Canada’s transposition tables and estimated leaders</a> · <a href="../data/boundaries.json">Download both series (JSON)</a></p>
+</details>
+<script type="module" src="../boundaries.mjs"></script>
