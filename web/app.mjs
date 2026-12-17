@@ -1,3 +1,4 @@
+import {electionDistrict,districtActions} from './district.mjs';
 import {selectRows, sourceLink} from './model.mjs';
 const base = new URL('./', import.meta.url);
 const $ = id => document.getElementById(id);
@@ -29,8 +30,10 @@ function draw(cfg) {
   output.replaceChildren();
   for (const row of found.slice(page * take, (page + 1) * take)) {
     const item = el('li'), title = el('h3', row[0]), details = el('dl');
+    const district=electionDistrict(row);
+    const labels=district==='24073'?{3:'Original leader (annulled result)',4:'Leader votes'}:{};
     for (const i of cfg.show) {
-      if (row[i] !== '' && row[i] != null) field(details, cfg.columns[i], row[i]);
+      if (row[i] !== '' && row[i] != null) field(details, labels[i] || cfg.columns[i], row[i]);
     }
     item.append(title, details);
     for (const [i,label] of cfg.links || []) {
@@ -56,6 +59,7 @@ function draw(cfg) {
         } catch {delete more.dataset.loaded;more.append(el('p','Could not load this history. Reopen to retry.'));}
       }); item.append(more);
     }
+    if (district) item.append(districtActions(district));
     output.append(item);
   }
   status.textContent = found.length ? found.length.toLocaleString('en-CA')+' matches · Showing '+(page*take+1)+'–'+Math.min((page+1)*take,found.length) : 'No matches. Try another search or change the filters.';

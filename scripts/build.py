@@ -65,6 +65,22 @@ def close_races(rows):
             '</div></section>') if cards else ''
 
 
+def check_ridings(allrows, comparison):
+    # Names may have bilingual labels or double hyphens in the candidate files.
+    # Require the reviewed geography, year and valid-vote totals instead.
+    current = [r for r in allrows if r[1] == 'Federal 2025']
+    lookup = {r['id']: r for r in comparison}
+    if (len(current) != 343 or len(comparison) != 343 or len(lookup) != 343 or
+            {r[8] for r in current} != lookup.keys()):
+        raise ValueError('Review 2025 federal district coverage')
+    for row in current:
+        code = row[8]
+        item = lookup[code]
+        if (len(code)!=5 or not code.isascii() or not code.isdigit() or row[9]!='fed-2025-'+code or
+                row[2]!=item['province'] or row[6]!=sum(item['actual'].values())):
+            raise ValueError('Review 2025 federal district link '+code)
+
+
 def build(root=ROOT):
     web=root/'web'; c=read(web/'config.json');tool=read(root/'tool.json'); snap=read(web/'data/index.json')
     dist=root/'dist'
@@ -77,13 +93,14 @@ def build(root=ROOT):
         if len(rows)!=group['count'] or any(r[1]!=group['label'] for r in rows):raise ValueError('Group count or key mismatch')
         allrows.extend(rows)
     if len(allrows)!=snap['count'] or not allrows:raise ValueError('Incomplete snapshot')
+    check_ridings(allrows, read(web/'data/boundaries.json')['rows'])
     base='https://coolcode.ca'+tool['url'];paths=[]
     def render(route,title,desc,body):
         paths.append(route); prefix='../'*route.count('/') or './'; target=dist/route;target.mkdir(exist_ok=True,parents=True)
         sources=' · '.join(link(url,label) for label,url in c['sources'])
         related=' · '.join(link(url,label) for label,url in c['related'])
         shell=(web/'page.html').read_text()
-        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
+        for token,value in {'TITLE':esc(title),'DESCRIPTION':esc(desc),'CSS':prefix+'style.css?v=links1','NAME':esc(c['name']),'TOOL':base,'BODY':body,'SOURCES':sources,'NOTE':esc(c['note']),'RELATED':related,'SLUG':tool['id'],'EDITION':esc(snap['period'])+' · Source checked '+esc(snap['checked_at'][:10]),'SOURCE_REPO':esc(tool['source'])}.items():
             shell=shell.replace('{{'+token+'}}',value)
         if route:
             shell=shell.replace('</head>','<link rel="canonical" href="'+base+route+'"></head>')
@@ -104,7 +121,15 @@ def build(root=ROOT):
         columns=[0]+[i for i in c['show'] if i and i not in [10,11] and i!=c.get('detailFile')][:6]
         table='<div class="scroll"><table><thead><tr>'+''.join('<th>'+esc(c['columns'][i])+'</th>' for i in columns)+'</tr></thead><tbody>'
         for row in selected[:25]:
-            table+='<tr>'+''.join('<td>'+esc(fmt(row[i]) if row[i] not in ('',None) else '—')+'</td>' for i in columns)+'</tr>'
+            cells=[]
+            for i in columns:
+                text=esc(fmt(row[i]) if row[i] not in ('',None) else '—')
+                if i==0 and row[1]=='Federal 2025':
+                    text='<a href="../../boundaries/?id='+row[8]+'">'+text+'</a>'
+                    if row[8]=='24073':
+                        text+=' (original result annulled)'
+                cells.append('<td>'+text+'</td>')
+            table+='<tr>'+''.join(cells)+'</tr>'
         table+='</tbody></table></div>'
         render('results/'+p['slug']+'/',p['title'],intro or c['description'],'<h1>'+esc(p['title'])+'</h1><p class="intro">'+esc(intro)+'</p><p>'+link(url,'Explore these records')+'</p><p>Showing '+str(min(len(selected),25))+' of '+fmt(len(selected))+' matching records.</p>'+table+'<p>'+link(base+'results/','Browse all saved results')+'</p>')
         listings.append((p,intro))

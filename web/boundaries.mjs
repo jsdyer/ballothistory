@@ -1,3 +1,4 @@
+import {districtActions} from './district.mjs';
 import {select, shares, sum, seats} from './boundaries-model.mjs';
 const $ = id => document.getElementById(id);
 const num = n => n.toLocaleString('en-CA');
@@ -12,6 +13,8 @@ function draw(r, retrieved) {
   $('story').textContent = r.winner === r.first
     ? r.winner + ' led both the 2021 estimate and the 2025 count.'
     : r.first + ' came first in the 2021 estimate. ' + r.winner + ' won in 2025.';
+  if(r.id==='24073')$('story').textContent='This chart shows the original April 2025 count. That election result was annulled.';
+  $('actions').replaceChildren(districtActions(r.id,true));
   $('bars').replaceChildren();
   for (const {party, old, now, delta} of shares(r)) {
     const cell = add($('bars'), 'div', '');
@@ -36,7 +39,9 @@ function draw(r, retrieved) {
 async function init() {
   const {rows, original, retrieved} = await (await fetch('../data/boundaries.json')).json();
   for (const name of [...new Set(rows.map(r => r.province))].sort()) $('province').add(new Option(name, name));
-  let id = new URLSearchParams(location.search).get('id') || '59006';
+  const ids = new URLSearchParams(location.search).getAll('id');
+  let id = ids.length ? ids[0] : '59006';
+  let missing = ids.length>1 || !rows.some(r=>r.id===id);
   function render() {
     const totals=seats(rows, original, $('province').value);
     const tbody=$('seats').tBodies[0];
@@ -46,6 +51,11 @@ async function init() {
       const tr=add(tbody,'tr','');
       add(tr,'th',party).scope='row';
       for (const count of counts) add(tr,'td',count);
+    }
+    if(missing) {
+      $('display').hidden=true;
+      $('count').textContent='Unknown or ambiguous 2025 federal riding. Search by name or clear filters to choose another.';
+      return;
     }
     const filtered = select(rows, $('q').value, $('province').value, $('lead').value);
     $('display').hidden = !filtered.length;
@@ -59,8 +69,8 @@ async function init() {
     draw(record, retrieved);
   }
   $('compare').onsubmit = e => e.preventDefault();
-  $('compare').oninput = render;
-  $('compare').onreset = () => { id = '59006'; setTimeout(render, 0); };
+  $('compare').oninput = () => { missing=false; render(); };
+  $('compare').onreset = () => { id = '59006'; missing=false; setTimeout(render, 0); };
   $('riding').onchange = () => { id = $('riding').value; draw(rows.find(r => r.id === id), retrieved); };
   render();
 }

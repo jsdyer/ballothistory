@@ -36,3 +36,6 @@
   .views {gap:.4rem;margin:.9rem 0}
   .views a {font-size:.9rem;padding:.55rem}
 }
+.district-actions{display:flex;flex-wrap:wrap;gap:.2rem .95rem;padding:.2rem .7rem;margin:.8rem 0;background:#edf4ef;border-left:.22rem solid #1e6b59;overflow-wrap:anywhere}
+.district-actions a{padding:.6rem 0;font-size:.95rem;font-weight:650}
+.district-actions .annulled{width:100%;color:#8d331b}
