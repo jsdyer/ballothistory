@@ -51,3 +51,9 @@ The two completed elections form a fixed edition. Run `python3 scripts/boundarie
 Try [Halifax in 2025](https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-12006#rows) or [the same map comparison](https://coolcode.ca/ballothistory/boundaries/?id=12006). The build checks all 343 district numbers, election keys, provinces and valid vote totals against the comparison data. A 2025 federal result carries its district number into Civic Lookup or Vote Record. Provincial results and other federal elections use different boundaries and cannot use these links. Unknown or duplicate comparison IDs require a new selection.
 
 The 2021 estimate places votes on the new map. The 2025 totals are the original general election count. [Elections Canada’s notice](https://www.elections.ca/content.aspx?dir=pre&document=feb1326&lang=e&section=med) explains why Terrebonne’s result was annulled. House session 45-1 can include more than one MP for a district. Only recorded participants matching its name and province appear in Vote Record.
+
+## Find a close race
+
+[Order the 2025 federal results in Ontario by votes separating the top two candidates](https://coolcode.ca/ballothistory/?group=Federal+2025&facet=Ontario&order=closest). Choose **Order by** to rank the full set of matching results before paging through them. Each link preserves the order. A province stays selected when switching to another election covering it. Clear resets the search, region and order within the selected election.
+
+Margins compare votes, so a smaller margin need not mean a smaller percentage gap. The original 2025 count for Terrebonne is flagged as annulled. Turnout sorting puts missing values last. Expand a riding to see each candidate’s votes and share of valid votes. The bars use a common 0–100% scale.

@@ -17,6 +17,30 @@ try:
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#rows li').first).to_be_visible(timeout=20000)
         home=page.url
+        first=page.locator('#rows > li').first
+        page.select_option('#order','closest')
+        expect(first).to_contain_text('Original result annulled')
+        expect(first.locator('.col-5 dd')).to_have_text('1')
+        page.select_option('#facet','Ontario')
+        page.reload()
+        expect(page.locator('#order')).to_have_value('closest')
+        expect(first.locator('.col-5 dd')).to_have_text('4')
+        first.locator('summary').click()
+        expect(first.locator('.share-track span').first).to_be_visible()
+        row=first.locator('tbody tr').first
+        assert row.locator('.share-track span').evaluate('(el)=>el.style.width') == row.locator('td').last.inner_text()
+        page.select_option('#group','Ontario 2025')
+        expect(first.locator('.col-5 dd')).to_have_text('9')
+        expect(page.locator('#facet')).to_have_value('Ontario')
+        page.select_option('#group','BC 2020')
+        expect(first.locator('.col-5 dd')).to_have_text('60')
+        expect(page.locator('#facet')).to_have_value('')
+        page.select_option('#order','turnout')
+        expect(page.locator('#sort-note')).to_be_visible()
+        expect(first.locator('.col-7 dd')).to_have_text('Unreported')
+        page.locator('#clear').click()
+        expect(page.locator('#order')).to_have_value('')
+        page.goto(home)
         examples=page.locator('.finds a')
         assert examples.count()==3
         for i in range(examples.count()):

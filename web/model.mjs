@@ -15,3 +15,21 @@ export function sourceLink(value) {
     return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
   } catch { return ''; }
 }
+
+// Return a fresh list so reverting the order also restores the original ties.
+export function orderedResults(rows, order) {
+  const list = [...rows];
+  if (order === 'riding') {
+    return list.sort((a, b) => a[0].localeCompare(b[0], 'en-CA', {sensitivity: 'base'}));
+  }
+  if (!['closest', 'widest', 'turnout'].includes(order)) return list;
+  const field = order === 'turnout' ? 7 : 5;
+  const sign = order === 'closest' ? 1 : -1;
+  return list.sort((a, b) => {
+    const x = a[field], y = b[field];
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      return Number(Number.isFinite(y)) - Number(Number.isFinite(x));
+    }
+    return sign * (x - y);
+  });
+}

@@ -1,7 +1,37 @@
-<h1>{{HEADING}}</h1><p class="intro">{{DESCRIPTION}}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<section class="bulletin" aria-labelledby="masthead">
+  <div class="deck">Canada • Election archive</div>
+  <h1 id="masthead">{{HEADING}}</h1>
+  <p class="intro">Look up a riding, find the closest races and compare candidate votes in federal, B.C. and Ontario elections.</p>
+  <a href="#form">Find a riding ↓</a>
+</section>
+<div class="finder">
+<section aria-label="Search by election">
 <nav class="views" aria-label="Election explorer"><a href="./" aria-current="page">Election results</a><a href="./boundaries/">2021 vs 2025 · Same boundaries</a></nav>
-<form id="form" role="search"><label>{{GROUP}}<select id="group"></select></label><label>{{FACET}}<select id="facet"></select></label><label>Search records<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label><!-- extra-control --><!-- distance-control --><div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div></form>
+<form id="form" role="search" tabindex="-1">
+  <label>{{GROUP}}<select id="group"></select></label>
+  <label>{{FACET}}<select id="facet"></select></label>
+  <label>Search records<input id="query" type="search" placeholder="e.g. {{EXAMPLE}}"></label>
+  <!-- extra-control --><!-- distance-control -->
+  <div class="buttons"><button>Search</button><button type="button" class="secondary" id="clear">Clear</button></div>
+</form>
 <p class="edition">{{SNAP}} · {{TOTAL}} records in this edition</p><noscript>Use the saved results below to read records with JavaScript off.</noscript>
+</section>
+<aside aria-label="About this tool"><p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p></aside>
+</div>
+<div class="result-head">
+  <div><h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p></div>
+  <label>Order by
+    <select id="order">
+      <option value="">Original order</option>
+      <option value="closest">Closest margin (votes)</option>
+      <option value="widest">Widest margin (votes)</option>
+      <option value="turnout">Highest turnout (%)</option>
+      <option value="riding">Riding name (A–Z)</option>
+    </select>
+  </label>
+</div>
+<p id="sort-note" hidden>Unreported turnout appears last.</p>
+<ul class="results" id="rows"></ul>
+<nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button><a href="#form">Back to filters ↑</a></nav>
 {{FINDS}}
-<h2>Matching records</h2><p id="status" aria-live="polite" tabindex="-1">Loading records…</p><ul class="results" id="rows"></ul><nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></nav>
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=links1"></script>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=returns2"></script>
