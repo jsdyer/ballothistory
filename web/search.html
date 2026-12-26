@@ -4,6 +4,34 @@
   <p class="intro">Look up a riding, find the closest races and compare candidate votes in federal, B.C. and Ontario elections.</p>
   <a href="#form">Find a riding ↓</a>
 </section>
+<noscript><p>{{MATCH_SAMPLE}}</p></noscript>
+<section id="coincidence" aria-labelledby="match-title" hidden>
+  <div class="pair-bar">
+    <span class="byline">Federal votes · Find an exact match</span>
+    <div id="pair-types" role="group" aria-label="What should match?"></div>
+  </div>
+  <h2 id="match-title"></h2>
+  <div id="pair-stages" role="group" aria-label="Compare the returns"></div>
+  <div aria-live="polite" aria-atomic="true">
+    <div id="races"></div>
+    <p id="match-note" tabindex="-1"></p>
+    <p id="match-scale"></p>
+  </div>
+  <div class="pair-controls">
+    <button type="button" id="include-year" hidden></button>
+    <label><span id="pair-count">Try another match</span><select id="pair-options"></select></label>
+    <button type="button" class="secondary" id="random-pair">Surprise me</button>
+    <a id="match-link">Link to this view</a>
+  </div>
+  <details id="match-evidence">
+    <summary>Check these counts at Elections Canada</summary>
+    <p id="match-scope"></p>
+    <div id="pair-sources"></div>
+    <p>Select a riding name above for the full result. Match the district number in both official tables. Use valid votes in Table 11. Rank candidate votes in Table 12 to find the top two. All other candidates are grouped together in the chart.</p>
+    <p>Guesses stay in this tab. Shared links include the comparison and view only. We look for the same whole number in the same field across federal elections in 2015, 2019, 2021 and 2025. Each riding uses that election’s boundaries. This compares counts across separate contests. The matches tell us nothing about individual voters. We excluded <a href="https://www.elections.ca/content.aspx?dir=pre&amp;document=feb1326&amp;lang=e&amp;section=med">Terrebonne’s annulled 2025 result</a>.</p>
+  </details>
+</section>
+<script type="module" src="./match-view.mjs"></script>
 <div class="finder">
 <section aria-label="Search by election">
 <nav class="views" aria-label="Election explorer"><a href="./" aria-current="page">Election results</a><a href="./boundaries/">2021 vs 2025 · Same boundaries</a></nav>
@@ -34,4 +62,4 @@
 <ul class="results" id="rows"></ul>
 <nav aria-label="Results pages"><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button><a href="#form">Back to filters ↑</a></nav>
 {{FINDS}}
-<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=returns2"></script>
+<h2>Saved results</h2>{{RESULTS}}<script type="module" src="./app.mjs?v=matches1"></script>

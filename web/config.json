@@ -121,6 +121,10 @@
       "ovrGE45/62"
     ]
   },
+  "matches": {
+    "exclude": ["fed-2025-24073"],
+    "presets": {"winner": 28702, "lead": 153, "valid": 50635}
+  },
   "inputs": {
     "federal": "https://www.elections.ca/res/rep/off/{edition}/data_donnees/table_tableau{table}.csv",
     "bc": "https://catalogue.data.gov.bc.ca/dataset/44914a35-de9a-4830-ac48-870001ef8935/resource/fb40239e-b718-4a79-b18f-7a62139d9792/download/provincial_voting_results_by_va.csv",

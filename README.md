@@ -3,12 +3,30 @@
 Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported. [Open Ballot History](https://coolcode.ca/ballothistory/) · [Saved results](https://coolcode.ca/ballothistory/results/)
 
 <!-- coolcode:guide -->
-Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election.
+In 2025 the federal winners in Kelowna and Yorkton—Melville each received 28,702 votes. Pick the closer finish, reveal the runners-up and find a third winner with that exact count in 2021. Try Lead for two races decided by 153 votes. Each result uses the boundaries of its election.
 Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first.
 From a **Federal 2025** result, follow the same district into Civic Lookup for census figures or Vote Record for House decisions. If more than one MP appears, choose the person you want to follow.
 <!-- /coolcode:guide -->
 
+## Where else did the same number turn up?
+
+[Start with the two winners](https://coolcode.ca/ballothistory/#match=winner.28702.match). Choose a riding to guess where the finish was closer. **Top two** shows the counts on a shared vote scale. **All valid votes** changes the scale to 0–100% of the valid votes in each riding. Add [the third result from 2021](https://coolcode.ca/ballothistory/#match=winner.28702.full.more) or select **Surprise me** for another exact match in the selected category. Your choice of riding in the guessing step stays in the browser and disappears on reload.
+
+| General election and district | First | Second | Lead | Valid votes |
+| --- | ---: | ---: | ---: | ---: |
+| [2025 · Kelowna · 59016](https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-59016#rows) | 28,702 | 27,620 | 1,082 | 58,841 |
+| [2025 · Yorkton—Melville · 47014](https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47014#rows) | 28,702 | 5,338 | 23,364 | 37,013 |
+| [2021 · Scarborough—Rouge Park · 35097](https://coolcode.ca/ballothistory/?group=Federal+2021&q=fed-2021-35097#rows) | 28,702 | 9,628 | 19,074 | 45,720 |
+
+Check the district number in Elections Canada’s [2025 Table 11](https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/table_tableau11.csv) and [Table 12](https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/table_tableau12.csv) or [2021 Table 11](https://www.elections.ca/res/rep/off/ovr2021app/53/data_donnees/table_tableau11.csv) and [Table 12](https://www.elections.ca/res/rep/off/ovr2021app/53/data_donnees/table_tableau12.csv). Use valid votes in Table 11 and rank the counts in Table 12. The lead subtracts second place from first. Kelowna’s gap was 1,082 ÷ 58,841 × 100, or 1.84 percentage points. Rejected ballots are excluded.
+
+In 2019, [Port Moody—Coquitlam and Yukon](https://coolcode.ca/ballothistory/#match=lead.153.full) shared the smallest lead in the federal election. The same 153 votes represented gaps of 0.28 and 0.73 percentage points. In [two more ridings](https://coolcode.ca/ballothistory/#match=valid.50635.full), 50,635 valid votes produced very different winning shares. Expand **Check these counts** to see the district codes and official files for each selection.
+
+The build groups exact integers separately for winning votes, lead and total valid votes in the four federal general elections covered here. It excludes the annulled Terrebonne result from 2025. Each number needs at least two district results in its category. The comparisons describe separate contests and cannot identify individual voters. The general search, provincial returns and redistributed estimates remain separate.
+
 ## Data and interpretation
+
+Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate.
 
 Official riding and candidate results from Elections Canada, Elections BC and Elections Ontario. Each result identifies the edition. Published landing pages contain actual rows and summaries in HTML. The browser downloads the selected group and filters it locally. No search terms are sent to providers. Choosing an official source link opens the provider website.
 
@@ -20,6 +38,8 @@ Official riding and candidate results from Elections Canada, Elections BC and El
 The 2025 Ontario return separates the general election from earlier by-elections. The import checks the candidate count and valid ballots against the district summary for all 124 ridings. The turnout denominator is the revised voters list.
 
 ## Expand or customize
+
+The offline build writes `dist/data/matches.json` from the retained federal records. It reconciles matching counts against the candidate files. To change the examples, set `matches.presets` in `web/config.json` to repeated vote counts for `winner`, `lead` and `valid`. A missing example fails the build. The `exclude` list uses the complete year and district identifier. Review official changes and the coverage note before changing that list. Run the tests and build below, then check `#match=winner.28702.top` and the district and source links. Each comparison link stores the field, count, stage and optional extra year.
 
 Edit `web/config.json` to set the default group, add a saved search to `pages`, or update a source under `inputs`. Search accepts terms beyond the examples. A saved search must match a real record before publication. The source adapter in `scripts/refresh.py` defines units and reporting periods. The optional `COOLCODE_SOURCE_CACHE` directory can contain previously downloaded original inputs under the filenames used by the adapter.
 

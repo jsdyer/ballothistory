@@ -124,6 +124,7 @@ async function main() {
     matches=selectRows(rows,query.value,facet.value,cfg.facetIndex,r=>(!extra||r[cfg.extraFacet]===extra)&&inRadius(r));
     if(updateURL) {
       const url=new URL(location.href);
+      url.hash='';
       for(const [key,val] of [['group',group.value],['facet',facet.value],['q',query.value.trim()],['extra',extra],['order',order.value]]) {
         if(val) url.searchParams.set(key,val); else url.searchParams.delete(key);
       }
@@ -161,6 +162,7 @@ async function main() {
   group.addEventListener('change',()=>load(facet.value));
   order.addEventListener('change', () => {
     const url = new URL(location.href);
+    url.hash='';
     if (order.value) url.searchParams.set('order', order.value);
     else url.searchParams.delete('order');
     history.replaceState(null, '', url);

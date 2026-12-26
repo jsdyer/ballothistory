@@ -165,3 +165,79 @@ th {background:#eeedf6;color:var(--ink)}
   #compare label {grid-template-columns:5.5rem 1fr;align-items:center}
   .results table {font-size:.8rem}
 }
+
+/* The count changes, never the colours assigned to first and second place. */
+#coincidence {
+  border:1px solid var(--line);
+  background:white;
+  padding:clamp(.8rem,2vw,1.35rem);
+  margin:0 0 .85rem;
+  border-radius:0 0 .8rem .8rem;
+  font-variant-numeric:tabular-nums;
+  scroll-margin-top:1rem;
+}
+.pair-bar,#pair-types,#pair-stages,.pair-controls {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .75rem
+}
+.pair-bar {justify-content:space-between}
+.pair-bar .byline {margin:0}
+#match-title {margin:.5rem 0 .8rem;font-size:clamp(1.5rem,3vw,2rem)}
+#pair-types,#pair-stages {gap:.25rem}
+#coincidence button {font-size:.93rem;padding:.5rem .8rem}
+#coincidence button[aria-pressed=false] {background:white;color:var(--ink);border-color:var(--line)}
+#coincidence button[aria-pressed=false]:hover {background:#efecfa}
+#pair-types button[aria-pressed=true] {background:var(--accent);border-color:var(--accent)}
+#races {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.85rem;margin:1rem 0 .7rem}
+.race {background:#f5f4fc;border-top:3px solid #534099;padding:.8rem 1rem 1rem;min-width:0}
+.race small {font-size:.85rem;display:block}
+.race h3 {font-size:clamp(1.17rem,2vw,1.38rem);margin:.3rem 0 .65rem;line-height:1.23}
+.race h3 a {color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.13em}
+.number-line {display:flex;align-items:baseline;justify-content:space-between;gap:.35rem}
+.number-line span {font-size:.91rem}
+.number-line strong {color:var(--ink);font-size:1.28rem}
+.track {background:#dedbea;overflow:hidden;height:.85rem}
+.track span {display:block;height:100%;background:#534099}
+.track .striped {background:repeating-linear-gradient(130deg,#462e78 0 3px,#b9abdf 3px 6px)}
+.track .others {background:#756e89}
+.track .equal {background:#534099}
+.race p {margin:.65rem 0 0;font-size:.92rem}
+.race .lead {background:#fff0c8;color:var(--ink);padding:.45rem .65rem;font-size:.98rem}
+.race .lead strong {font-size:1.15rem}
+#match-scale,#match-note {margin:.5rem 0;max-width:65rem}
+#match-note {font-weight:650;color:var(--ink)}
+#match-scale,#match-evidence {font-size:.93rem}
+.pair-controls {align-items:end;margin-top:.85rem}
+.pair-controls label {flex:1 1 17rem;max-width:32rem}
+#pair-options {width:100%;text-overflow:ellipsis}
+#include-year {background:var(--gold);border-color:#e7bd64;color:var(--ink)}
+#include-year:hover {background:#f9cd62}
+#match-link {line-height:2.8rem;font-weight:650;font-size:.92rem}
+#match-evidence {margin-top:.65rem;border-top:1px solid var(--line)}
+#match-evidence p {margin:.5rem 0}
+#match-evidence summary {padding:.6rem 0 .15rem}
+@media(max-width:38rem){
+  #coincidence {padding:.75rem}
+  #coincidence button {padding:.4rem .3rem;font-size:.83rem;flex:auto}
+  #pair-types,#pair-stages {width:100%}
+  #races {gap:.6rem;margin-top:.8rem}
+  .race {padding:.55rem .65rem .75rem}
+  .race h3 {margin:.12rem 0 .25rem}
+  .number-line strong {font-size:1.08rem}
+  .track {height:.62rem}
+  #match-link {line-height:2.2rem}
+}
+@media(max-width:23rem) {
+  #coincidence button {font-size:.78rem;padding-inline:.2rem}
+}
+#coincidence .pick {background:var(--gold);border-color:#e6bd62;color:var(--ink);margin:.55rem 0 0;min-height:2.55rem}
+#coincidence .pick:hover {background:#f9cd62}
+#coincidence[data-stage=match] .race {position:relative;padding-right:6.7rem}
+#coincidence[data-stage=match] .pick {position:absolute;right:.75rem;bottom:.75rem}
+#coincidence>div[aria-live] {display:flex;flex-direction:column}
+#coincidence[data-stage=match] #match-note {order:-1;margin-bottom:0}
+#match-note:focus-visible {outline:3px solid #b55500;outline-offset:2px}
+@media(max-width:38rem) {
+  #coincidence[data-stage=match] .race {padding-right:5.5rem}
+  #coincidence[data-stage=match] .pick {right:.5rem;padding:.45rem .55rem}
+  #coincidence[data-stage=match] .race small {margin-right:-4.5rem}
+}
